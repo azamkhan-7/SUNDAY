@@ -1,0 +1,329 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunday Challengers</title>
+    <style>
+        /* Basic Styling - Pura Purana Style */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        
+        /* Navigation Bar Style */
+        .navbar {
+            background-color: #1b5e20; 
+            padding: 12px 5px; 
+            display: flex; 
+            justify-content: center; 
+            gap: 15px; 
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px; 
+            font-weight: bold;
+            padding: 8px 5px;
+            border-radius: 5px;
+            white-space: nowrap; 
+        }
+        .navbar a:hover {
+            background-color: #4caf50;
+        }
+
+        /* Container for content */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Section Styling */
+        .section {
+            background: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Next Match Box */
+        .next-match-box {
+            background-color: #fff8e1;
+            border: 2px dashed #ff9800;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .next-match-box h2 {
+            color: #ff9800;
+            margin-top: 0;
+        }
+
+        /* Live Leaderboard Style */
+        .stat-card {
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 5px solid #1b5e20;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .stat-runs {
+            color: #ff9800;
+        }
+
+        /* Player Lists Box */
+        .player-category {
+            text-align: left;
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-left: 5px solid #1b5e20;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        
+        ol { font-size: 18px; line-height: 1.6; }
+        h1 { color: #1b5e20; text-transform: uppercase; }
+
+        /* Approval Button Style */
+        .approval-btn {
+            background-color: #ff9800; 
+            color: white;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        .approval-btn:hover { background-color: #e68a00; }
+
+        /* Form Modal Style */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 100; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0,0,0,0.5); 
+        }
+        .modal-content {
+            background-color: white;
+            margin: 20% auto; 
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        .close-btn { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .close-btn:hover { color: black; }
+        .modal-content input, .modal-content select { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
+        .send-request-btn { background-color: #1b5e20; color: white; padding: 12px 20px; font-size: 16px; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; width: 95%; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="https://wa.me/7055684253" target="_blank">CONTACT US</a>
+    </div>
+
+    <div class="container">
+        <div id="home" class="section">
+            <h1>WELCOME TO SUNDAY CHALLENGERS</h1>
+            <h2>PLAY CRICKET ON SUNDAY</h2>
+            <p>Welcome to our official team page. We play with passion every Sunday!</p>
+        </div>
+
+        <div class="next-match-box">
+            <h2>🔥 NEXT MATCH 🔥</h2>
+            <h3 style="color: #1b5e20; font-size: 22px;">
+                <span id="liveTeam1">Team 1 Loading...</span> <br><span style="color: red; font-size: 18px;">VS</span><br> <span id="liveTeam2">Team 2 Loading...</span>
+            </h3>
+            <p style="font-size: 18px; font-weight: bold; color: #555;">
+                📅 Date: <span id="liveDate" style="color: #333;">...</span> <br>
+                🕒 Time: <span id="liveTime" style="color: #333;">...</span> <br>
+                📍 Ground: <span id="liveGround" style="color: #333;">...</span>
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>📊 LIVE PLAYER STATS</h2>
+            <div id="leaderboardBox">
+                <p style="color: #666;">Loading live stats from database...</p>
+            </div>
+        </div>
+
+        <div id="about" class="section">
+            <h2>🏆 TEAM PLAYERS STATS 🏆</h2>
+            
+            <div class="player-category">
+                <h3>🏏 TOP BATTER</h3>
+                <ol>
+                    <li>ABRAR</li>
+                    <li> AZAM</li>
+                    <li> RIHAN</li>
+                    <li>ALMASH</li>
+                </ol>
+            </div>
+
+            <div class="player-category">
+                <h3>🥎 TOP BOWLER</h3>
+                <ol>
+                    <li>ABRAR</li>
+                    <li>AZAM</li>
+                    <li>KABIR</li>
+                    <li>ARMAN</li>
+                </ol>
+            </div>
+
+            <div class="player-category">
+                <h3>⚡ ALLROUNDER</h3>
+                <ol>
+                    <li>AZAM</li>
+                    <li>ABRAR</li>
+                </ol>
+            </div>
+
+            <div class="player-category">
+                <h3>👥 ALL PLAYERS</h3>
+                <ol>
+                    <li>ABRAR</li>
+                    <li> AZAM</li>
+                    <li>AFFAN</li>
+                    <li>RIHAN</li>
+                    <li>ALMASH</li>
+                    <li>ARMAN</li>
+                    <li>AHAD</li>
+                    <li> KABIR</li>
+                    <li>UMAIR</li>
+                    <li> INSHA</li>
+                </ol>
+            </div>
+        </div>
+
+        <button id="approvalBtn" class="approval-btn">MATCH APPROVAL</button>
+    </div>
+
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModalBtn">&times;</span>
+            <h2 style="color: #1b5e20;">Join the Team</h2>
+            
+            <input type="text" id="playerName" placeholder="Enter Your Name" required>
+            <input type="number" id="playerAge" placeholder="Enter Your Age" required>
+            
+            <select id="playerCategory">
+                <option value="" disabled selected>Select Your Category</option>
+                <option value="Batter">Batter</option>
+                <option value="Bowler">Bowler</option>
+                <option value="All Rounder">All Rounder</option>
+            </select>
+            
+            <button id="submitRequestBtn" class="send-request-btn">Submit Request</button>
+        </div>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+      import { getDatabase, ref, onValue, push } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-database.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyCnaTU1UXgOJI7MEiXQ1kPR4ryhBiRvDwE",
+        authDomain: "sunday-challengers-ce171.firebaseapp.com",
+        databaseURL: "https://sunday-challengers-ce171-default-rtdb.firebaseio.com",
+        projectId: "sunday-challengers-ce171",
+        storageBucket: "sunday-challengers-ce171.firebasestorage.app",
+        messagingSenderId: "117767095608",
+        appId: "1:117767095608:web:f833a48296c5c2317f2dcd"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+
+      // --- MATCH DATA LOAD KARNA ---
+      const matchRef = ref(db, 'NextMatch');
+      onValue(matchRef, (snapshot) => {
+        const data = snapshot.val();
+        if (data) {
+            document.getElementById("liveTeam1").innerText = data.team1 || "TBD";
+            document.getElementById("liveTeam2").innerText = data.team2 || "TBD";
+            document.getElementById("liveDate").innerText = data.date || "TBD";
+            document.getElementById("liveTime").innerText = data.time || "TBD";
+            document.getElementById("liveGround").innerText = data.ground || "TBD";
+        }
+      });
+
+      // --- LEADERBOARD DATA LOAD KARNA (Naya Code) ---
+      const lbRef = ref(db, 'Leaderboard');
+      onValue(lbRef, (snapshot) => {
+          const lbBox = document.getElementById('leaderboardBox');
+          lbBox.innerHTML = "";
+          let hasPlayers = false;
+          snapshot.forEach((child) => {
+              hasPlayers = true;
+              const p = child.val();
+              lbBox.innerHTML += `
+              <div class="stat-card">
+                  <span>🏏 ${p.name}</span>
+                  <span class="stat-runs">Runs: ${p.runs} | Wickets: ${p.wickets}</span>
+              </div>`;
+          });
+          if(!hasPlayers) {
+              lbBox.innerHTML = "<p style='color: #666;'>Admin dwara abhi koi stats update nahi hue hain.</p>";
+          }
+      });
+
+      // --- MODAL (POPUP) LOGIC ---
+      const modal = document.getElementById("myModal");
+      document.getElementById("approvalBtn").onclick = () => modal.style.display = "block";
+      document.getElementById("closeModalBtn").onclick = () => modal.style.display = "none";
+      window.onclick = (e) => { if (e.target == modal) modal.style.display = "none"; }
+
+      // --- REQUEST BHEJNA ---
+      document.getElementById("submitRequestBtn").addEventListener("click", () => {
+          const name = document.getElementById('playerName').value;
+          const age = document.getElementById('playerAge').value;
+          const category = document.getElementById('playerCategory').value;
+
+          if (!name || !age || !category) {
+              alert("Bhai, saari details fill karni zaruri hain!");
+              return;
+          }
+
+          push(ref(db, 'MatchRequests'), {
+              name: name,
+              age: age,
+              category: category
+          }).then(() => {
+              alert("Request successfully bhej di gayi hai! Admin check karega.");
+              modal.style.display = "none";
+              document.getElementById('playerName').value = "";
+              document.getElementById('playerAge').value = "";
+              document.getElementById('playerCategory').value = "";
+          });
+      });
+    </script>
+</body>
+</html>
